@@ -12,7 +12,7 @@
     <div class="text-center mt-5 mb-4">
       <img src="logo.png" alt="SYSMEDIQ" height="110" class="mb-2">
       <div><img src="nombre.png" alt="SYSMEDIQ" height="36"></div>
-      <p class="text-muted mt-3">Inicia sesión como médico o paciente</p>
+      <p class="text-muted mt-3">Inicia sesión con tu cuenta</p>
     </div>
     <div class="card shadow-sm">
       <div class="card-body">
@@ -53,8 +53,8 @@
         mensaje.appendChild(d);
         return;
       }
-      location.href = datos.rol === 'medico'
-        ? 'index.html'
+      location.href = datos.rol === 'admin' ? 'admin.html'
+        : datos.rol === 'medico' ? 'index.html'
         : 'expediente.html?id=' + datos.paciente_id;
     });
   </script>

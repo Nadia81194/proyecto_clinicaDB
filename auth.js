@@ -43,6 +43,13 @@ function soloMedico(req, res, next) {
   next();
 }
 
+function soloAdmin(req, res, next) {
+  if (req.usuario.rol !== 'admin') {
+    return res.status(403).json({ error: 'Solo el administrador puede hacer esto' });
+  }
+  next();
+}
+
 // ¿Este usuario puede ver al paciente?
 async function tieneAcceso(usuario, pacienteId) {
   if (usuario.rol === 'paciente') return usuario.paciente_id === pacienteId;
@@ -79,7 +86,7 @@ router.post('/auth/login', async (req, res) => {
   const password = String(req.body.password || '');
   try {
     const r = await pool.query(
-      `SELECT u.*, COALESCE(m.nombre, p.nombre) AS nombre
+      `SELECT u.*, COALESCE(m.nombre, p.nombre, 'Administrador') AS nombre
        FROM usuarios u
        LEFT JOIN medicos m ON m.id = u.medico_id
        LEFT JOIN pacientes p ON p.id = u.paciente_id
@@ -110,4 +117,4 @@ router.post('/auth/logout', (req, res) => {
 
 router.get('/auth/yo', requireAuth, (req, res) => res.json(req.usuario));
 
-module.exports = { router, requireAuth, soloMedico, accesoPaciente, tieneAcceso, parseId };
+module.exports = { router, requireAuth, soloMedico, soloAdmin, accesoPaciente, tieneAcceso, parseId };

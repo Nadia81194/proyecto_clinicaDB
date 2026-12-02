@@ -6,12 +6,14 @@ const pool = require('./db');
 const { notasPorPaciente } = require('./funciones'); // código de Leslye
 const { router: authRouter, requireAuth, soloMedico, accesoPaciente, parseId } = require('./auth');
 const { router: notasRouter, borrarNotasDePaciente } = require('./crud-notas');
+const { router: backupRouter } = require('./backup');
 
 const app = express();
 app.use(express.json());
 app.use(express.static('public'));
 app.use(authRouter);   // /auth/login, /auth/logout, /auth/yo
 app.use(notasRouter);  // notas (Mongo) con permisos
+app.use(backupRouter);  // /admin/... (solo administrador)
 
 // Columnas: con alias p. para los JOIN, y sin alias para INSERT/UPDATE ... RETURNING
 const COL_P = `p.id, p.nombre, to_char(p.fecha_nacimiento, 'YYYY-MM-DD') AS fecha_nacimiento, p.sexo, p.telefono`;
